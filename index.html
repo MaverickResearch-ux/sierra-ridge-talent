@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sierra Ridge Talent Partners | Remote Direct-Hire Recruiting</title>
+  <meta name="description" content="Remote direct-hire recruiting and headhunting boutique specializing in Construction Administration, Safety & Compliance (OSHA 30 / QMS / SOP), and Remote Operations & HR Support." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#05386B',
+            'navy-dark': '#032547',
+            tealbrand: '#379683',
+            mint: '#5CDB95',
+            cream: '#EDF5E1',
+            canvas: '#F8FAFC',
+            charcoal: '#1E293B',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(5, 56, 107, 0.12)',
+            card: '0 4px 20px -4px rgba(5, 56, 107, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle geometric pattern for hero section */
+    .hero-pattern {
+      background-color: #05386B;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(92, 219, 149, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(55, 150, 131, 0.24) 0%, transparent 50%),
+        linear-gradient(135deg, #05386B 0%, #032547 100%);
+    }
+
+    /* Smooth tab fade-in */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.28s ease-out forwards;
+    }
+
+    /* Toast transition */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-charcoal font-sans antialiased selection:bg-mint/40 selection:text-navy">
+
+  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center shadow-sm group-hover:bg-tealbrand transition-colors duration-200">
+            <!-- Inline SVG Mountain Ridge Mark -->
+            <svg class="w-6 h-6 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18l5.5-9 4 5.5L16 8l5 10H3z"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-navy">Sierra Ridge</span>
+            <span class="block text-[11px] font-semibold uppercase tracking-widest text-tealbrand">Talent Partners</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#edge" class="hover:text-navy transition-colors">Services</a>
+          <a href="#roles" class="hover:text-navy transition-colors">Roles We Place</a>
+          <a href="#fees" class="hover:text-navy transition-colors">Fee Model</a>
+          <a href="#inquiry" data-switch-tab="candidate" class="hover:text-navy transition-colors">For Candidates</a>
+          <a href="#inquiry" data-switch-tab="employer" class="hover:text-navy transition-colors">Contact</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#inquiry" data-switch-tab="employer"
+             class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold shadow-sm hover:bg-tealbrand transition-colors duration-200">
+            Hire Talent
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                  class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-navy hover:bg-cream transition-colors">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="md:hidden hidden pb-4 pt-2 border-t border-slate-100">
+        <div class="flex flex-col space-y-1 text-sm font-medium text-slate-700">
+          <a href="#edge" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-cream hover:text-navy">Services</a>
+          <a href="#roles" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-cream hover:text-navy">Roles We Place</a>
+          <a href="#fees" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-cream hover:text-navy">Fee Model</a>
+          <a href="#inquiry" data-switch-tab="candidate" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-cream hover:text-navy">For Candidates</a>
+          <a href="#inquiry" data-switch-tab="employer" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-cream hover:text-navy">Contact</a>
+          <a href="#inquiry" data-switch-tab="employer"
+             class="mobile-link mt-2 text-center px-4 py-3 rounded-xl bg-navy text-white font-semibold hover:bg-tealbrand">
+            Hire Talent
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="hero-pattern text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+        <div class="max-w-3xl">
+          <!-- Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-mint/40 text-mint text-xs sm:text-sm font-semibold tracking-wide mb-6 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
+            100% Remote Direct-Hire &bull; Employer-Paid Only (No Job Seeker Fees)
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6">
+            Remote Direct-Hire Recruiting for <span class="text-mint">Construction Admin</span>, Safety Compliance &amp; Operations.
+          </h1>
+
+          <p class="text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed mb-8 max-w-2xl">
+            Sierra Ridge Talent Partners is a lean, boutique headhunting firm serving Northern California and nationwide employers. We connect compliance-driven teams with thoroughly vetted coordinators, document specialists, and operations support—fast.
+          </p>
+
+          <!-- Dual CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <a href="#inquiry" data-switch-tab="employer"
+               class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-mint text-navy font-bold text-sm sm:text-base shadow-lg hover:bg-white transition-all duration-200">
+              <span>Request a Candidate</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </a>
+            <a href="#inquiry" data-switch-tab="candidate"
+               class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 border border-white/30 text-white font-semibold text-sm sm:text-base hover:bg-white/20 transition-all duration-200">
+              <span>Submit Resume</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-white/15">
+            <div class="flex items-center gap-3 text-sm text-slate-100">
+              <div class="w-8 h-8 rounded-lg bg-mint/20 text-mint flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </div>
+              <span class="font-medium">OSHA 30 &amp; Compliance-Informed Screening</span>
+            </div>
+
+            <div class="flex items-center gap-3 text-sm text-slate-100">
+              <div class="w-8 h-8 rounded-lg bg-mint/20 text-mint flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+              </div>
+              <span class="font-medium">QMS / SOP Workflow Ready</span>
+            </div>
+
+            <div class="flex items-center gap-3 text-sm text-slate-100">
+              <div class="w-8 h-8 rounded-lg bg-mint/20 text-mint flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <span class="font-medium">60-to-90 Day Replacement Guarantee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WHY WORK WITH US / CORE EDGE ==================== -->
+    <section id="edge" class="py-16 sm:py-24 bg-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tealbrand mb-2">Our Core Edge</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
+            Built for Operational Rigor, Not Resume Volume
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Generalist agencies match keywords. We evaluate how candidates handle compliance documentation, shifting field schedules, and structured SOP environments.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Card 1 -->
+          <article class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-200">
+            <div class="w-12 h-12 rounded-xl bg-cream text-navy flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-tealbrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-3">Structured Compliance Screening</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Every candidate goes through a standardized intake rubric covering OSHA 30 familiarity, RFI/submittal tracking, QMS/SOP adherence, and remote communication reliability before hitting your inbox.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-200">
+            <div class="w-12 h-12 rounded-xl bg-cream text-navy flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-tealbrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-3">Construction &amp; Operations Niche Focus</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              We stay focused on the back-office backbone of construction subcontractors, public-works teams, and remote operations organizations across Northern California and nationwide.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-200">
+            <div class="w-12 h-12 rounded-xl bg-cream text-navy flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-tealbrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-3">Lean Direct-Hire Speed</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Because we run a lean, remote boutique practice with zero bloated overhead, you work directly with the decision-maker—getting curated shortlists fast on simple contingency terms.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ROLES WE PLACE (INTERACTIVE TABS) ==================== -->
+    <section id="roles" class="py-16 sm:py-24 bg-cream/60 border-y border-tealbrand/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tealbrand mb-2">Specializations</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
+            Roles We Place
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Permanent, direct-hire placements tailored to remote and hybrid-supported teams.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" role="tablist" aria-label="Role categories">
+          <button type="button" data-role-filter="all" role="tab" aria-selected="true"
+                  class="role-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-navy text-white shadow-sm">
+            All Specializations
+          </button>
+          <button type="button" data-role-filter="construction" role="tab" aria-selected="false"
+                  class="role-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-white text-slate-700 border border-slate-200 hover:border-tealbrand hover:text-navy">
+            Construction Admin
+          </button>
+          <button type="button" data-role-filter="safety" role="tab" aria-selected="false"
+                  class="role-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-white text-slate-700 border border-slate-200 hover:border-tealbrand hover:text-navy">
+            Safety &amp; Compliance
+          </button>
+          <button type="button" data-role-filter="operations" role="tab" aria-selected="false"
+                  class="role-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-white text-slate-700 border border-slate-200 hover:border-tealbrand hover:text-navy">
+            HR &amp; Remote Ops
+          </button>
+        </div>
+
+        <!-- Role Cards Grid -->
+        <div id="rolesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Category 1: Construction Admin -->
+          <div data-role-card="construction" class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold uppercase tracking-wider">Construction</span>
+              <span class="text-xs font-semibold text-tealbrand">Direct-Hire</span>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-3">Construction Admin &amp; Project Coordinators</h3>
+            <p class="text-slate-600 text-sm mb-5">
+              Organized coordinators who keep project teams moving smoothly between the office, field supers, and general contractors.
+            </p>
+            <ul class="space-y-2.5 text-sm text-charcoal mt-auto pt-4 border-t border-slate-100">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                Project Coordinators &amp; Project Engineers
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                Construction Administrators &amp; Billing Support
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                Estimating &amp; Bid Coordination Assistants
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                Subcontractor Onboarding &amp; COI Tracking
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 2: Safety & Compliance -->
+          <div data-role-card="safety" class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-tealbrand/15 text-navy text-xs font-bold uppercase tracking-wider">Compliance</span>
+              <span class="text-xs font-semibold text-tealbrand">OSHA 30 / QMS</span>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-3">Safety &amp; Compliance Support</h3>
+            <p class="text-slate-600 text-sm mb-5">
+              Detail-first specialists who maintain audit-ready logs, quality manuals, and federal or municipal compliance packets.
+            </p>
+            <ul class="space-y-2.5 text-sm text-charcoal mt-auto pt-4 border-t border-slate-100">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                OSHA 30 Safety Coordinators &amp; Admin
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                SSHO / QCM Administrative Support
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                Submittal &amp; RFI Coordinators
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                QMS / SOP Documentation Analysts
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 3: HR & Remote Operations -->
+          <div data-role-card="operations" class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-mint/25 text-navy text-xs font-bold uppercase tracking-wider">Operations</span>
+              <span class="text-xs font-semibold text-tealbrand">100% Remote</span>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-3">HR &amp; Remote Operations</h3>
+            <p class="text-slate-600 text-sm mb-5">
+              Self-directed operational talent built for distributed environments, structured trackers, and high-trust administrative workflows.
+            </p>
+            <ul class="space-y-2.5 text-sm text-charcoal mt-auto pt-4 border-t border-slate-100">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                Operations Coordinators &amp; Admin Leads
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                Document Control Specialists
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                HR Operations &amp; Recruiting Coordinators
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint shrink-0"></span>
+                Executive &amp; Compliance Assistants
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TRANSPARENT DIRECT-HIRE FEE MODEL ==================== -->
+    <section id="fees" class="py-16 sm:py-24 bg-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tealbrand mb-2">Pricing Transparency</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
+            Simple, Employer-Paid Fee Model
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            No upfront retainers and zero cost to review candidates. You only pay when our placed candidate starts work.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          <!-- Primary Direct-Hire Contingency Card -->
+          <div class="bg-navy text-white rounded-3xl p-8 sm:p-10 shadow-soft relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 w-48 h-48 bg-mint/10 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint/20 text-mint text-xs font-bold uppercase tracking-wider mb-5">
+                Most Popular
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold mb-3">Contingency Direct-Hire</h3>
+              <p class="text-slate-200 text-sm sm:text-base mb-6">
+                Straightforward permanent placement pricing designed for construction firms, subcontractors, and remote operations teams.
+              </p>
+
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-5 mb-6">
+                <div class="text-3xl sm:text-4xl font-extrabold text-mint tracking-tight">15% – 20%</div>
+                <div class="text-sm text-slate-200 mt-1">of candidate's first-year base salary</div>
+                <div class="mt-3 pt-3 border-t border-white/15 text-sm text-white/90">
+                  Or <strong class="text-mint">$4,500 – $6,000 flat fee</strong> for junior / administrative roles.
+                </div>
+              </div>
+
+              <ul class="space-y-3 text-sm sm:text-base text-slate-100 mb-8">
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-mint shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <span><strong>Net 30</strong> payment terms from the candidate's start date</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-mint shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <span><strong>90-day replacement guarantee</strong> if the hire leaves early</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-mint shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <span>Zero fees charged to job seekers (California compliant)</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#inquiry" data-switch-tab="employer"
+               class="inline-flex items-center justify-center w-full py-3.5 px-6 rounded-xl bg-mint text-navy font-bold hover:bg-white transition-colors duration-200">
+              Start a Search Request
+            </a>
+          </div>
+
+          <!-- Split-Placement Partnerships Card -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border-2 border-tealbrand/30 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream text-tealbrand text-xs font-bold uppercase tracking-wider mb-5">
+                Agency-to-Agency
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-navy mb-3">Split-Placement Partnerships</h3>
+              <p class="text-slate-600 text-sm sm:text-base mb-6">
+                Already hold open client job orders in construction, safety compliance, or operations? Partner with Sierra Ridge for dedicated remote candidate sourcing.
+              </p>
+
+              <div class="bg-cream/80 border border-tealbrand/20 rounded-2xl p-5 mb-6">
+                <div class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">50 / 50 Split</div>
+                <div class="text-sm text-slate-600 mt-1">Standard split commission upon verified placement</div>
+                <div class="mt-3 pt-3 border-t border-tealbrand/15 text-sm text-charcoal">
+                  Simple written split agreement &bull; Direct client protection honored.
+                </div>
+              </div>
+
+              <ul class="space-y-3 text-sm sm:text-base text-charcoal mb-8">
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-tealbrand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <span>Structured candidate screening sheets delivered ready to submit</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-tealbrand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <span>Fast turnaround on Northern California &amp; nationwide remote reqs</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-tealbrand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <span>Ideal for boutique firms scaling capacity without adding headcount</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#inquiry" data-switch-tab="employer"
+               class="inline-flex items-center justify-center w-full py-3.5 px-6 rounded-xl bg-navy text-white font-bold hover:bg-tealbrand transition-colors duration-200">
+              Propose a Split Partnership
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE REQUEST / INQUIRY SECTION ==================== -->
+    <section id="inquiry" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-tealbrand mb-2">Get Started</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
+            Send a Recruiting Request or Resume
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Choose your path below and we'll respond directly within one business day.
+          </p>
+        </div>
+
+        <!-- Toggle Buttons -->
+        <div class="flex justify-center mb-8">
+          <div class="inline-flex p-1.5 rounded-2xl bg-cream border border-tealbrand/20 shadow-inner w-full sm:w-auto">
+            <button id="tabEmployer" type="button"
+                    class="flex-1 sm:flex-none px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all duration-200 bg-navy text-white shadow-sm">
+              I'm an Employer Hiring
+            </button>
+            <button id="tabCandidate" type="button"
+                    class="flex-1 sm:flex-none px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all duration-200 text-navy hover:text-tealbrand">
+              I'm a Candidate Submitting a Resume
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-canvas rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-card">
+          <!-- EMPLOYER FORM -->
+          <form id="employerForm" class="space-y-5 animate-fade-in" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="empName" class="block text-sm font-semibold text-navy mb-1.5">Your Name <span class="text-red-500">*</span></label>
+                <input id="empName" type="text" required placeholder="e.g., Alex Morgan"
+                       class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition" />
+              </div>
+              <div>
+                <label for="empCompany" class="block text-sm font-semibold text-navy mb-1.5">Company Name <span class="text-red-500">*</span></label>
+                <input id="empCompany" type="text" required placeholder="e.g., Summit Builders Inc."
+                       class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="empEmail" class="block text-sm font-semibold text-navy mb-1.5">Work Email <span class="text-red-500">*</span></label>
+                <input id="empEmail" type="email" required placeholder="you@company.com"
+                       class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition" />
+              </div>
+              <div>
+                <label for="empRole" class="block text-sm font-semibold text-navy mb-1.5">Role Type <span class="text-red-500">*</span></label>
+                <select id="empRole" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition">
+                  <option value="">Select a specialization...</option>
+                  <option>Construction Admin / Project Coordinator</option>
+                  <option>Safety &amp; Compliance (OSHA 30 / SSHO / QCM)</option>
+                  <option>Submittal &amp; RFI Coordinator</option>
+                  <option>HR &amp; Remote Operations Support</option>
+                  <option>Split-Placement Partnership Inquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="empDetails" class="block text-sm font-semibold text-navy mb-1.5">Role Details &amp; Target Timeline <span class="text-red-500">*</span></label>
+              <textarea id="empDetails" rows="4" required placeholder="Share target salary band, remote/hybrid setup, key software or compliance certs needed..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-navy text-white font-bold shadow-sm hover:bg-tealbrand transition-colors duration-200">
+              <span>Request Talent Shortlist</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </form>
+
+          <!-- CANDIDATE FORM -->
+          <form id="candidateForm" class="space-y-5 hidden animate-fade-in" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="candName" class="block text-sm font-semibold text-navy mb-1.5">Full Name <span class="text-red-500">*</span></label>
+                <input id="candName" type="text" required placeholder="e.g., Jordan Taylor"
+                       class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition" />
+              </div>
+              <div>
+                <label for="candEmail" class="block text-sm font-semibold text-navy mb-1.5">Email Address <span class="text-red-500">*</span></label>
+                <input id="candEmail" type="email" required placeholder="you@email.com"
+                       class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="candTrack" class="block text-sm font-semibold text-navy mb-1.5">Target Role Track <span class="text-red-500">*</span></label>
+                <select id="candTrack" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition">
+                  <option value="">Select your focus...</option>
+                  <option>Construction Admin &amp; Project Coordination</option>
+                  <option>Safety, OSHA 30 &amp; Compliance</option>
+                  <option>QMS / SOP &amp; Document Control</option>
+                  <option>Remote Operations &amp; HR Support</option>
+                </select>
+              </div>
+              <div>
+                <label for="candLink" class="block text-sm font-semibold text-navy mb-1.5">LinkedIn or Resume Link <span class="text-red-500">*</span></label>
+                <input id="candLink" type="url" required placeholder="https://linkedin.com/in/yourprofile"
+                       class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="candNote" class="block text-sm font-semibold text-navy mb-1.5">Brief Summary (Certs, Software, Availability)</label>
+              <textarea id="candNote" rows="3" placeholder="Highlight OSHA 30, Procore, QMS/SOP trackers, remote setup, or desired salary range..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-tealbrand focus:border-tealbrand transition"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-tealbrand text-white font-bold shadow-sm hover:bg-navy transition-colors duration-200">
+              <span>Submit Candidate Profile</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Static Hosting Integration Note -->
+          <div class="mt-6 pt-5 border-t border-slate-200/80 flex items-start gap-3 text-xs text-slate-500">
+            <svg class="w-4 h-4 text-tealbrand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <p>
+              <strong>GitHub Pages Ready:</strong> This form includes live client-side validation and confirmation notifications. To receive submissions directly in your inbox on free static hosting, connect the form action to <span class="font-semibold text-navy">Formspree</span>, <span class="font-semibold text-navy">Web3Forms</span>, or swap to a <span class="font-semibold text-navy">mailto:</span> handler.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-navy text-slate-300 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-mint/15 flex items-center justify-center">
+              <svg class="w-5 h-5 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18l5.5-9 4 5.5L16 8l5 10H3z"></path>
+              </svg>
+            </div>
+            <span class="text-lg font-extrabold text-white tracking-tight">Sierra Ridge Talent Partners</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+            Remote direct-hire recruiting and headhunting boutique specializing in Construction Administration, Safety &amp; Compliance, and Remote Operations.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-mint mb-4">Navigation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#edge" class="hover:text-white transition-colors">Core Edge &amp; Services</a></li>
+            <li><a href="#roles" class="hover:text-white transition-colors">Roles We Place</a></li>
+            <li><a href="#fees" class="hover:text-white transition-colors">Direct-Hire Fee Model</a></li>
+            <li><a href="#inquiry" data-switch-tab="candidate" class="hover:text-white transition-colors">Submit a Resume</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Compliance -->
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-mint mb-4">Contact &amp; Compliance</h4>
+          <p class="text-sm mb-3">
+            Email: <a href="mailto:hello@sierraridgetalent.com" class="text-white font-semibold underline decoration-mint/60 underline-offset-4 hover:text-mint transition-colors">hello@sierraridgetalent.com</a>
+          </p>
+          <p class="text-xs text-slate-300/90 leading-relaxed bg-white/5 border border-white/10 rounded-xl p-3.5">
+            <strong>California Notice:</strong> Employer-paid permanent placement firm — zero fees charged to job seekers.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="year"></span> Sierra Ridge Talent Partners. All rights reserved.</p>
+        <p>100% Remote &bull; Serving Northern California &amp; Nationwide</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONFIRMATION TOAST ==================== -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 max-w-sm bg-navy text-white border border-mint/40 rounded-2xl shadow-2xl p-4 flex items-start gap-3 opacity-0 pointer-events-none translate-y-4">
+    <div id="toastIconWrap" class="w-8 h-8 rounded-full bg-mint/20 text-mint flex items-center justify-center shrink-0">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+      </svg>
+    </div>
+    <div class="flex-1 text-sm">
+      <p id="toastTitle" class="font-bold text-white">Submitted Successfully</p>
+      <p id="toastMsg" class="text-slate-200 mt-0.5 leading-snug"></p>
+    </div>
+    <button id="toastClose" type="button" aria-label="Dismiss notification" class="text-slate-400 hover:text-white p-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ==================== INLINE JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set current copyright year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* -------- 1. Mobile Navigation Toggle -------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuIconOpen.classList.toggle('hidden', open);
+        menuIconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      /* -------- 2. Filterable Roles Tabs -------- */
+      const roleTabs = document.querySelectorAll('.role-tab');
+      const roleCards = document.querySelectorAll('[data-role-card]');
+
+      roleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.roleFilter;
+
+          roleTabs.forEach((btn) => {
+            const active = btn === tab;
+            btn.setAttribute('aria-selected', String(active));
+            btn.className = active
+              ? 'role-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-navy text-white shadow-sm'
+              : 'role-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-white text-slate-700 border border-slate-200 hover:border-tealbrand hover:text-navy';
+          });
+
+          roleCards.forEach((card) => {
+            const matches = filter === 'all' || card.dataset.roleCard === filter;
+            card.classList.toggle('hidden', !matches);
+            if (matches) {
+              card.classList.remove('animate-fade-in');
+              void card.offsetWidth; // trigger reflow for smooth fade
+              card.classList.add('animate-fade-in');
+            }
+          });
+        });
+      });
+
+      /* -------- 3. Inquiry Form Toggle (Employer vs. Candidate) -------- */
+      const tabEmployer = document.getElementById('tabEmployer');
+      const tabCandidate = document.getElementById('tabCandidate');
+      const employerForm = document.getElementById('employerForm');
+      const candidateForm = document.getElementById('candidateForm');
+
+      function switchInquiryTab(mode) {
+        const isEmployer = mode === 'employer';
+
+        tabEmployer.className = isEmployer
+          ? 'flex-1 sm:flex-none px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all duration-200 bg-navy text-white shadow-sm'
+          : 'flex-1 sm:flex-none px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all duration-200 text-navy hover:text-tealbrand';
+
+        tabCandidate.className = !isEmployer
+          ? 'flex-1 sm:flex-none px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all duration-200 bg-tealbrand text-white shadow-sm'
+          : 'flex-1 sm:flex-none px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all duration-200 text-navy hover:text-tealbrand';
+
+        employerForm.classList.toggle('hidden', !isEmployer);
+        candidateForm.classList.toggle('hidden', isEmployer);
+      }
+
+      tabEmployer.addEventListener('click', () => switchInquiryTab('employer'));
+      tabCandidate.addEventListener('click', () => switchInquiryTab('candidate'));
+
+      // Allow CTA links elsewhere on the page to pre-select the right form tab
+      document.querySelectorAll('[data-switch-tab]').forEach((el) => {
+        el.addEventListener('click', () => {
+          switchInquiryTab(el.dataset.switchTab);
+        });
+      });
+
+      /* -------- 4. Toast Notification Helper -------- */
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMsg = document.getElementById('toastMsg');
+      const toastIconWrap = document.getElementById('toastIconWrap');
+      const toastClose = document.getElementById('toastClose');
+      let toastTimer;
+
+      function showToast(title, message, isError = false) {
+        toastTitle.textContent = title;
+        toastMsg.textContent = message;
+        toastIconWrap.className = isError
+          ? 'w-8 h-8 rounded-full bg-red-500/20 text-red-300 flex items-center justify-center shrink-0'
+          : 'w-8 h-8 rounded-full bg-mint/20 text-mint flex items-center justify-center shrink-0';
+
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        }, 5500);
+      }
+
+      toastClose.addEventListener('click', () => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      });
+
+      /* -------- 5. Client-Side Form Validation & Submission -------- */
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      employerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('empName').value.trim();
+        const company = document.getElementById('empCompany').value.trim();
+        const email = document.getElementById('empEmail').value.trim();
+        const role = document.getElementById('empRole').value.trim();
+        const details = document.getElementById('empDetails').value.trim();
+
+        if (!name || !company || !email || !role || !details) {
+          showToast('Missing Required Fields', 'Please complete all required fields before sending your request.', true);
+          return;
+        }
+        if (!isValidEmail(email)) {
+          showToast('Invalid Email', 'Please enter a valid work email address.', true);
+          return;
+        }
+
+        employerForm.reset();
+        showToast(
+          'Search Request Received',
+          `Thanks, ${name}! We'll review your ${role} inquiry for ${company} and follow up at ${email}.`
+        );
+      });
+
+      candidateForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('candName').value.trim();
+        const email = document.getElementById('candEmail').value.trim();
+        const track = document.getElementById('candTrack').value.trim();
+        const link = document.getElementById('candLink').value.trim();
+
+        if (!name || !email || !track || !link) {
+          showToast('Missing Required Fields', 'Please fill out your name, email, target track, and resume/LinkedIn link.', true);
+          return;
+        }
+        if (!isValidEmail(email)) {
+          showToast('Invalid Email', 'Please enter a valid email address.', true);
+          return;
+        }
+
+        candidateForm.reset();
+        showToast(
+          'Profile Submitted',
+          `Thank you, ${name}! Your ${track} profile is logged — reminder: there are zero fees for job seekers.`
+        );
+      });
+    });
+  </script>
+</body>
+</html>
